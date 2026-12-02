@@ -273,6 +273,7 @@ android {
     defaultConfig {
         applicationId = "com.chethan616.clearpdf"
         minSdk = minApi
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersion
@@ -399,6 +400,7 @@ tasks.configureEach {
 }
 
 dependencies {
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -416,4 +418,6 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.jna) { artifact { type = "aar" } }
     testImplementation(libs.junit)
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation(libs.junit)
 }
